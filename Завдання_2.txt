@@ -1,0 +1,56 @@
+import threading
+import random
+import time
+
+names = ["Alex", "John", "Kate", "Anna", "Mike", "Sara", "Tom"]
+drinks = ["Tea", "Coffee", "Juice", "Water", "Cola", "Milk", "Lemonade"]
+
+random.shuffle(drinks)
+
+def cafe_process(person, drink):
+    print("Thread start")
+    print(f"{person} enters the cafe")
+    time.sleep(0.5)
+
+    print(f"{person} looks at the menu")
+    time.sleep(0.5)
+
+    print(f"{person} chooses {drink}")
+    time.sleep(0.5)
+
+    print(f"{person} pays for the drink")
+    time.sleep(0.5)
+
+    print(f"{person} waits for the order")
+    time.sleep(0.5)
+
+    print(f"{person} receives {drink}")
+    time.sleep(0.5)
+
+    action = random.choice(["inside", "takeaway"])
+
+    if action == "inside":
+        print(f"{person} sits inside and drinks {drink}")
+        time.sleep(1)
+        print(f"{person} finishes the drink and leaves the cafe")
+    else:
+        print(f"{person} takes the drink to go")
+        time.sleep(0.5)
+        print(f"{person} leaves the cafe with {drink}")
+
+    print("Thread end")
+
+
+threads = []
+
+print("Main start")
+
+for i in range(7):
+    t = threading.Thread(target=cafe_process, args=[names[i], drinks[i]])
+    t.start()
+    threads.append(t)
+
+for t in threads:
+    t.join()
+
+print("Main end")
